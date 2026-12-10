@@ -49,9 +49,38 @@ It shows the distance of a random variable from its mean. It is calcualted as
 
 # Program :
 
+```python
+import numpy as np
+L = [int(i) for i in input().split()]
+n = len(L)
+m = max(L)
+x = []
+f = []
+for i in range(m+1):
+  count = 0
+  for j in range(n):
+    if(L[j]==i):
+      count=count+1
+  f.append(count)
+  x.append(i)
+sf = np.sum(f)
+p = []
+for i in range(m+1):
+  p.append(f[i]/sf)
+mean = np.inner(x,p)
+ex2 = np.inner(np.square(x),p)
+var = ex2 - mean**2
+std = np.sqrt(var)
+print("Mean is: %.3f"%mean)
+print("Variance is: %.3f"%var)
+print("Std Deviation is: %.3f"%std)
+```
 
 
 # Output : 
+
+<img width="631" height="232" alt="image" src="https://github.com/user-attachments/assets/3f68daf1-c4f9-48e0-ae00-5cbb617121e9" />
+
 
 # Results :
 The mean and variance of arrivals of objects from feeder using probability distribution are calculated.
